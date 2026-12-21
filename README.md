@@ -85,7 +85,7 @@ PassGuard/
 1. **Clone or open the project folder:**
 
    ```bash
-   git clone https://github.com/<your-username>/PassGuard.git
+   git clone https://github.com/vinaya25042007-cpu/PassGuard.git
    cd PassGuard
    ```
 

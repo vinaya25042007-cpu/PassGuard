@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassGuard — Password Strength Checker | SkillMe Week 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill pill-accent">SkillMe Cybersecurity Internship — Week 1</span>
+        <span class="pill pill-safe">100% Client-Side • Zero Network Calls</span>
+      </div>
+      <h1>PassGuard</h1>
+      <p class="subtitle">
+        Interactive browser preview of the Python CLI password strength evaluator.
+        Scores passwords against length, character diversity, and an optional
+        common-password list without storing or transmitting input.
+      </p>
+      <div class="hero-links">
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/vinaya25042007-cpu/PassGuard"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Python CLI on GitHub
+        </a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card analyzer-card" aria-labelledby="analyzer-heading">
+        <div class="card-header">
+          <h2 id="analyzer-heading">Password Strength Evaluator</h2>
+          <span class="mono-tag">passguard.py rules</span>
+        </div>
+
+        <form id="passguard-form" autocomplete="off" novalidate>
+          <label for="password-input" class="input-label">
+            Enter a fictional test password (input hidden)
+          </label>
+          <div class="input-group">
+            <input
+              id="password-input"
+              type="password"
+              placeholder="Type or pick a fictional sample below..."
+              autocomplete="new-password"
+              spellcheck="false"
+            />
+            <button type="submit" id="evaluate-btn" class="btn btn-primary">
+              Evaluate
+            </button>
+          </div>
+        </form>
+
+        <div class="samples-row" aria-label="Fictional sample password presets">
+          <span class="samples-label">Fictional samples:</span>
+          <button type="button" class="sample-btn" data-sample="abc123">
+            Weak (abc123)
+          </button>
+          <button type="button" class="sample-btn" data-sample="Pass1234">
+            Medium (Pass1234)
+          </button>
+          <button type="button" class="sample-btn" data-sample="CyberGuard#2026">
+            Strong (CyberGuard#2026)
+          </button>
+          <button type="button" class="sample-btn" data-sample="password123">
+            Common List (password123)
+          </button>
+        </div>
+
+        <div id="result-panel" class="result-panel" aria-live="polite">
+          <div class="score-header">
+            <div>
+              <span class="metric-label">Total Score</span>
+              <div id="score-value" class="score-value">— / 100</div>
+            </div>
+            <div class="strength-box">
+              <span class="metric-label">Classification</span>
+              <span id="strength-badge" class="strength-badge neutral">
+                Waiting for input
+              </span>
+            </div>
+          </div>
+
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter-track">
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+
+          <div class="rules-grid" id="rules-grid">
+            <div class="rule-item" data-rule="length">
+              <span class="rule-name"><code>check_length()</code></span>
+              <span class="rule-pts" id="pts-length">0 / 40</span>
+            </div>
+            <div class="rule-item" data-rule="lowercase">
+              <span class="rule-name"><code>check_lowercase()</code></span>
+              <span class="rule-pts" id="pts-lowercase">0 / 15</span>
+            </div>
+            <div class="rule-item" data-rule="uppercase">
+              <span class="rule-name"><code>check_uppercase()</code></span>
+              <span class="rule-pts" id="pts-uppercase">0 / 15</span>
+            </div>
+            <div class="rule-item" data-rule="digits">
+              <span class="rule-name"><code>check_digits()</code></span>
+              <span class="rule-pts" id="pts-digits">0 / 15</span>
+            </div>
+            <div class="rule-item" data-rule="symbols">
+              <span class="rule-name"><code>check_symbols()</code></span>
+              <span class="rule-pts" id="pts-symbols">0 / 15</span>
+            </div>
+            <div class="rule-item" data-rule="common">
+              <span class="rule-name">Common List <em>(Stretch Goal)</em></span>
+              <span class="rule-pts" id="status-common">Not checked</span>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <h3>Improvement Tips</h3>
+            <ul id="tips-list" class="tips-list">
+              <li class="tip-muted">
+                Enter a fictional sample password or click a preset above to view score, strength classification, and improvement tips.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card info-card" aria-labelledby="cli-heading">
+        <div class="card-header">
+          <h2 id="cli-heading">Local Python CLI</h2>
+          <span class="mono-tag">getpass.getpass()</span>
+        </div>
+        <p class="info-text">
+          The core assignment deliverable runs locally in your terminal using
+          Python's <code>getpass.getpass()</code> so keystrokes remain hidden and
+          passwords are never displayed or saved.
+        </p>
+        <pre class="code-block"><code>git clone https://github.com/vinaya25042007-cpu/PassGuard.git
+cd PassGuard
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python passguard.py</code></pre>
+
+        <h3 class="sub-heading">Scoring Thresholds</h3>
+        <ul class="threshold-list">
+          <li><span class="dot weak"></span><strong>Weak:</strong> 0 – 60 points (or common-list match)</li>
+          <li><span class="dot medium"></span><strong>Medium:</strong> 61 – 89 points</li>
+          <li><span class="dot strong"></span><strong>Strong:</strong> 90 – 100 points</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p class="disclaimer">
+        <strong>Legal &amp; Ethical Disclaimer:</strong>
+        Scanning or attacking systems you do not own or have written permission
+        to test is illegal. This project only runs on your own machine.
+      </p>
+      <p class="footer-note">
+        Built strictly for educational purposes • Never test real personal passwords.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

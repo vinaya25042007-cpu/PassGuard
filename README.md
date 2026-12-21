@@ -60,7 +60,10 @@ PassGuard/
 ├── passguard.py
 ├── common_passwords.txt      # Optional stretch goal: sample common weak passwords
 ├── screenshots/
-│   └── README.md             # Guide for capturing 2–3 live terminal screenshots
+│   ├── README.md             # Guide and index for genuine demo screenshots
+│   ├── weak-example.png      # Fictional Weak password demo (abc123)
+│   ├── medium-example.png    # Fictional Medium password demo (Pass1234)
+│   └── strong-example.png    # Fictional Strong password demo (CyberGuard#2026)
 └── tests/
     └── test_passguard.py     # Unit tests for mandatory rules, stretch goal, and privacy
 ```
@@ -196,9 +199,19 @@ Improvement Tips:
 
 ## Screenshots
 
-The [`screenshots/`](screenshots/README.md) directory is prepared for 2–3 genuine terminal screenshots captured during live interactive runs (showing hidden input with `getpass.getpass()`, `abc123` classified as `Weak`, a `Medium` sample, and a long mixed-character `Strong` sample).
+Genuine terminal screenshots from running `passguard.py` locally with hidden input (`getpass.getpass()`) and fictional sample passwords:
 
-> After capturing your live terminal screenshots (`weak-example.png`, `medium-example.png`, `strong-example.png`) in `screenshots/`, embed them here before pushing or sharing.
+### Weak Password (`abc123`)
+
+![Weak password check showing score 30/100 and improvement tips](screenshots/weak-example.png)
+
+### Medium Password (`Pass1234`)
+
+![Medium password check showing score 65/100 and improvement tips](screenshots/medium-example.png)
+
+### Strong Password (`CyberGuard#2026`)
+
+![Strong password check showing score 100/100](screenshots/strong-example.png)
 
 ---
 

@@ -1,11 +1,7 @@
 # Screenshots Directory
 
-This folder is reserved for **genuine terminal screenshots** captured while running `passguard.py` locally with **fictional sample passwords only**.
+Genuine terminal screenshots captured while running `passguard.py` locally with hidden input (`getpass.getpass()`) and **fictional sample passwords only**:
 
-Recommended screenshots to capture (2-3 PNG images):
-
-1. `weak-example.png` — Testing `abc123` (hidden input via `getpass.getpass()`, classified as `Weak` with improvement tips).
-2. `medium-example.png` — Testing a fictional Medium sample such as `Pass1234` or `CyberPass2026` (classified as `Medium` with remaining tip).
-3. `strong-example.png` — Testing a fictional Strong sample such as `CyberGuard#2026` (classified as `Strong`, score `100/100`).
-
-> Never use real passwords and never upload screenshots containing personal or sensitive information.
+1. `weak-example.png` — Fictional sample `abc123` classified as `Weak` (`30/100`) with missing-rule and common-password tips.
+2. `medium-example.png` — Fictional sample `Pass1234` classified as `Medium` (`65/100`) with remaining improvement tips.
+3. `strong-example.png` — Fictional sample `CyberGuard#2026` classified as `Strong` (`100/100`).

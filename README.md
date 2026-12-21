@@ -2,6 +2,9 @@
 
 **PassGuard** is a beginner-friendly command-line password strength evaluator built in Python for **Week 1 of the SkillMe Cybersecurity Internship**. It scores a password locally against standard complexity rules, classifies it as **Weak**, **Medium**, or **Strong**, and gives clear, actionable tips for every missing rule — without displaying or saving the entered password.
 
+- **Live Browser Preview (Optional Client-Side Demo):** https://vinaya25042007-cpu.github.io/PassGuard/
+- **Demonstration Video:** [`screenshots/PassGuard-Demo.mp4`](screenshots/PassGuard-Demo.mp4) (40.7s walkthrough of the local Python CLI + live deployed preview)
+
 ---
 
 ## Project Objective
@@ -60,7 +63,8 @@ PassGuard/
 ├── passguard.py
 ├── common_passwords.txt      # Optional stretch goal: sample common weak passwords
 ├── screenshots/
-│   ├── README.md             # Guide and index for genuine demo screenshots
+│   ├── README.md             # Guide and index for genuine demo screenshots and video
+│   ├── PassGuard-Demo.mp4    # 40.7s demonstration video (CLI + live GitHub Pages demo)
 │   ├── weak-example.png      # Fictional Weak password demo (abc123)
 │   ├── medium-example.png    # Fictional Medium password demo (Pass1234)
 │   └── strong-example.png    # Fictional Strong password demo (CyberGuard#2026)
@@ -197,7 +201,9 @@ Improvement Tips:
 
 ---
 
-## Screenshots
+## Screenshots & Demonstration Video
+
+- **Demonstration Video (40.7s MP4):** [`screenshots/PassGuard-Demo.mp4`](screenshots/PassGuard-Demo.mp4) — Combines the genuine local PowerShell CLI run (`passguard.py` with `getpass.getpass()`) and the live GitHub Pages client-side preview using fictional sample passwords only.
 
 Genuine terminal screenshots from running `passguard.py` locally with hidden input (`getpass.getpass()`) and fictional sample passwords:
 

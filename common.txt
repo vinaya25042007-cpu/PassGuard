@@ -1,3 +1,4 @@
+# Common weak passwords and dictionary words (lowercase)
 123456
 password
 12345678
@@ -28,3 +29,23 @@ admin
 pass123
 password1
 password123
+iloveyou
+sunshine
+princess
+trustno1
+passw0rd
+qwerty123
+secret
+computer
+freedom
+whatever
+pepper
+ginger
+summer
+winter
+jordan
+harley
+charlie
+starwars
+soccer
+qwertyui

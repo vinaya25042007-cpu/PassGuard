@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PassGuard — Password Strength Checker | SkillMe Week 1</title>
+  <title>PassGuard — Password Strength &amp; Breach Checker | SkillMe Week 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,14 +16,14 @@
   <div class="page-shell">
     <header class="hero">
       <div class="badge-row">
-        <span class="pill pill-accent">SkillMe Cybersecurity Internship — Week 1</span>
+        <span class="pill pill-accent">SkillMe Cybersecurity Internship — Week 1 &amp; Week 2</span>
         <span class="pill pill-safe">100% Client-Side • Zero Network Calls</span>
       </div>
       <h1>PassGuard</h1>
       <p class="subtitle">
-        Interactive browser preview of the Python CLI password strength evaluator.
-        Scores passwords against length, character diversity, and an optional
-        common-password list without storing or transmitting input.
+        Password Strength &amp; Breach Checker. Estimates Shannon-style entropy in bits,
+        screens against <code>common.txt</code>, detects keyboard sequences, repeated characters,
+        and calendar years, and estimates plain-English guess time locally.
       </p>
       <div class="hero-links">
         <a
@@ -32,7 +32,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          View Python CLI on GitHub
+          View Python CLI &amp; Pytest Suite on GitHub
         </a>
       </div>
     </header>
@@ -40,25 +40,37 @@
     <main class="grid">
       <section class="card analyzer-card" aria-labelledby="analyzer-heading">
         <div class="card-header">
-          <h2 id="analyzer-heading">Password Strength Evaluator</h2>
-          <span class="mono-tag">passguard.py rules</span>
+          <h2 id="analyzer-heading">Password Strength &amp; Pattern Evaluator</h2>
+          <span class="mono-tag">Week 2 Rules</span>
         </div>
 
         <form id="passguard-form" autocomplete="off" novalidate>
-          <label for="password-input" class="input-label">
-            Enter a fictional test password (input hidden)
-          </label>
-          <div class="input-group">
-            <input
-              id="password-input"
-              type="password"
-              placeholder="Type or pick a fictional sample below..."
-              autocomplete="new-password"
-              spellcheck="false"
-            />
-            <button type="submit" id="evaluate-btn" class="btn btn-primary">
-              Evaluate
-            </button>
+          <div class="form-row">
+            <div class="field-grow">
+              <label for="password-input" class="input-label">
+                Enter a fictional test password (input hidden)
+              </label>
+              <div class="input-group">
+                <input
+                  id="password-input"
+                  type="password"
+                  placeholder="Type or pick a fictional sample below..."
+                  autocomplete="new-password"
+                  spellcheck="false"
+                />
+                <button type="submit" id="evaluate-btn" class="btn btn-primary">
+                  Evaluate
+                </button>
+              </div>
+            </div>
+            <div class="rate-field">
+              <label for="guess-rate" class="input-label">Guesses / sec</label>
+              <select id="guess-rate" class="rate-select">
+                <option value="1000000000" selected>1B / sec (GPU)</option>
+                <option value="1000000">1M / sec (Fast)</option>
+                <option value="1000">1K / sec (Online)</option>
+              </select>
+            </div>
           </div>
         </form>
 
@@ -67,22 +79,29 @@
           <button type="button" class="sample-btn" data-sample="abc123">
             Weak (abc123)
           </button>
-          <button type="button" class="sample-btn" data-sample="Pass1234">
-            Medium (Pass1234)
+          <button type="button" class="sample-btn" data-sample="CyberPass89">
+            Medium (CyberPass89)
           </button>
-          <button type="button" class="sample-btn" data-sample="CyberGuard#2026">
-            Strong (CyberGuard#2026)
+          <button type="button" class="sample-btn" data-sample="Password2024!">
+            Pattern Flag (Password2024!)
           </button>
-          <button type="button" class="sample-btn" data-sample="password123">
-            Common List (password123)
+          <button type="button" class="sample-btn" data-sample="MyStr0ng!qwerty">
+            Sequence (MyStr0ng!qwerty)
+          </button>
+          <button type="button" class="sample-btn" data-sample="Cyber!Shield#94Mx">
+            Strong (Cyber!Shield#94Mx)
           </button>
         </div>
 
         <div id="result-panel" class="result-panel" aria-live="polite">
           <div class="score-header">
             <div>
-              <span class="metric-label">Total Score</span>
+              <span class="metric-label">Final Score</span>
               <div id="score-value" class="score-value">— / 100</div>
+            </div>
+            <div class="metric-center">
+              <span class="metric-label">Estimated Entropy</span>
+              <div id="entropy-value" class="entropy-value">— bits</div>
             </div>
             <div class="strength-box">
               <span class="metric-label">Classification</span>
@@ -96,38 +115,51 @@
             <div id="meter-fill" class="meter-fill"></div>
           </div>
 
+          <div class="guess-time-bar">
+            <span class="guess-time-label">Estimated Guess Time (Stretch Goal):</span>
+            <span id="guess-time-value" class="guess-time-value">Enter a fictional password to calculate</span>
+          </div>
+
           <div class="rules-grid" id="rules-grid">
             <div class="rule-item" data-rule="length">
               <span class="rule-name"><code>check_length()</code></span>
-              <span class="rule-pts" id="pts-length">0 / 40</span>
+              <span class="rule-pts">0 / 40</span>
             </div>
             <div class="rule-item" data-rule="lowercase">
               <span class="rule-name"><code>check_lowercase()</code></span>
-              <span class="rule-pts" id="pts-lowercase">0 / 15</span>
+              <span class="rule-pts">0 / 15</span>
             </div>
             <div class="rule-item" data-rule="uppercase">
               <span class="rule-name"><code>check_uppercase()</code></span>
-              <span class="rule-pts" id="pts-uppercase">0 / 15</span>
+              <span class="rule-pts">0 / 15</span>
             </div>
             <div class="rule-item" data-rule="digits">
               <span class="rule-name"><code>check_digits()</code></span>
-              <span class="rule-pts" id="pts-digits">0 / 15</span>
+              <span class="rule-pts">0 / 15</span>
             </div>
             <div class="rule-item" data-rule="symbols">
               <span class="rule-name"><code>check_symbols()</code></span>
-              <span class="rule-pts" id="pts-symbols">0 / 15</span>
+              <span class="rule-pts">0 / 15</span>
             </div>
             <div class="rule-item" data-rule="common">
-              <span class="rule-name">Common List <em>(Stretch Goal)</em></span>
-              <span class="rule-pts" id="status-common">Not checked</span>
+              <span class="rule-name"><code>common.txt</code> Check</span>
+              <span class="rule-pts">Not checked</span>
+            </div>
+            <div class="rule-item" data-rule="sequence">
+              <span class="rule-name">Keyboard / Seq</span>
+              <span class="rule-pts">None</span>
+            </div>
+            <div class="rule-item" data-rule="repeat_year">
+              <span class="rule-name">Repeats &amp; Years</span>
+              <span class="rule-pts">None</span>
             </div>
           </div>
 
           <div class="tips-box">
-            <h3>Improvement Tips</h3>
+            <h3>Pattern Flags &amp; Improvement Tips</h3>
             <ul id="tips-list" class="tips-list">
               <li class="tip-muted">
-                Enter a fictional sample password or click a preset above to view score, strength classification, and improvement tips.
+                Enter a fictional sample password or click a preset above to inspect score, entropy in bits, pattern flags, guess-time estimate, and tips.
               </li>
             </ul>
           </div>
@@ -136,25 +168,26 @@
 
       <aside class="card info-card" aria-labelledby="cli-heading">
         <div class="card-header">
-          <h2 id="cli-heading">Local Python CLI</h2>
+          <h2 id="cli-heading">Local Python CLI &amp; Pytest</h2>
           <span class="mono-tag">getpass.getpass()</span>
         </div>
         <p class="info-text">
-          The core assignment deliverable runs locally in your terminal using
-          Python's <code>getpass.getpass()</code> so keystrokes remain hidden and
-          passwords are never displayed or saved.
+          Runs locally in your terminal with hidden input (<code>getpass.getpass()</code>),
+          <code>common.txt</code> screening, pattern penalties, and <code>pytest</code> unit tests.
         </p>
         <pre class="code-block"><code>git clone https://github.com/vinaya25042007-cpu/PassGuard.git
 cd PassGuard
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pytest -v
 python passguard.py</code></pre>
 
-        <h3 class="sub-heading">Scoring Thresholds</h3>
+        <h3 class="sub-heading">Week 2 Scoring &amp; Pattern Penalties</h3>
         <ul class="threshold-list">
-          <li><span class="dot weak"></span><strong>Weak:</strong> 0 – 60 points (or common-list match)</li>
-          <li><span class="dot medium"></span><strong>Medium:</strong> 61 – 89 points</li>
-          <li><span class="dot strong"></span><strong>Strong:</strong> 90 – 100 points</li>
+          <li><span class="dot weak"></span><strong>Weak (0–60):</strong> Or exact <code>common.txt</code> match</li>
+          <li><span class="dot medium"></span><strong>Medium (61–89):</strong> Pattern flags lower even long inputs</li>
+          <li><span class="dot strong"></span><strong>Strong (90–100):</strong> High length, mixed classes, zero patterns</li>
         </ul>
       </aside>
     </main>
